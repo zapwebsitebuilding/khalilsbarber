@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barber site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Fraunces:wght@600&family=Jost:wght@300;500&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body[data-theme="noir"]{--bg:#0e0e0f;--ink:#f2f2f2;--muted:#a3a3a8;--card:#18181a;--line:#2c2c30;--acc:#d4213a;--on:#fff;--at:#ff5b73;--r:999px;--cr:14px;--hf:Oswald,"Arial Narrow",Impact,sans-serif;--hw:700;--up:uppercase;--ls:.04em}
+body[data-theme="gold"]{--bg:#0c0b09;--ink:#f4efe6;--muted:#aaa395;--card:#16140f;--line:#2c2819;--acc:#c9a24a;--on:#14110a;--at:#d9b75f;--r:4px;--cr:6px;--hf:"Cormorant Garamond",Georgia,serif;--hw:700;--up:none;--ls:.01em}
+body[data-theme="mint"]{--bg:#e8f0ea;--ink:#0f2a24;--muted:#4d6660;--card:#f7fbf8;--line:#c9d8cf;--acc:#ff5d47;--on:#0f2a24;--at:#c93a25;--r:999px;--cr:22px;--hf:Fraunces,Georgia,serif;--hw:600;--up:none;--ls:-.01em}
+body[data-theme="gallery"]{--bg:#fafafa;--ink:#111;--muted:#6a6a6a;--card:#fff;--line:#dcdcdc;--acc:#2540ff;--on:#fff;--at:#2540ff;--r:0;--cr:0;--hf:Jost,"Helvetica Neue",Arial,sans-serif;--hw:300;--up:none;--ls:-.02em}
+html{-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.h{font-family:var(--hf);font-weight:var(--hw);text-transform:var(--up);letter-spacing:var(--ls);line-height:1.05;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-size:21px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:var(--r);font-weight:700;text-decoration:none;border:2px solid var(--acc);background:var(--acc);color:var(--on)}
+.btn.out{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:15px}
+.hero{padding:40px 0 48px}
+.pill{display:inline-block;padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);margin-bottom:20px}
+.pill b{color:var(--at)}
+h1{font-size:clamp(42px,11.5vw,88px)}
+.lead{font-size:19px;color:var(--muted);max-width:32em;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+body[data-theme="gold"] .hero{text-align:center}
+body[data-theme="gold"] .lead{margin-left:auto;margin-right:auto}
+body[data-theme="gold"] .cta{justify-content:center}
+section{padding:46px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,7vw,44px);margin-bottom:22px}
+.svc{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.svc div{background:var(--card);border:1px solid var(--line);border-radius:var(--cr);padding:20px}
+.svc h3{font-size:23px;margin-bottom:4px}
+.svc p{margin:0;color:var(--muted);font-size:15.5px}
+body[data-theme="mint"] .svc{display:flex;flex-wrap:wrap;gap:10px}
+body[data-theme="mint"] .svc div{padding:10px 20px;background:transparent;border:1.5px solid var(--ink);border-radius:999px}
+body[data-theme="mint"] .svc h3{font-size:17px;margin:0;font-family:inherit;font-weight:600}
+body[data-theme="mint"] .svc p{display:none}
+body[data-theme="gallery"] .svc{display:block;border-top:1px solid var(--ink)}
+body[data-theme="gallery"] .svc div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:transparent}
+body[data-theme="gallery"] .svc p{max-width:20em;text-align:right}
+.revs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:var(--cr);padding:22px}
+.rev .st{color:var(--at);letter-spacing:3px;margin-bottom:8px}
+.rev p{margin:0 0 10px;font-size:18px}
+.rev small{color:var(--muted)}
+.visit{display:grid;gap:28px}
+.visit img{width:100%;height:auto;border-radius:var(--cr);display:block}
+.visit p{margin:0 0 12px}
+.visit b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.hours{list-style:none;margin:0 0 16px;padding:0;max-width:380px}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dotted var(--line)}
+footer{padding:24px 0 120px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.bar .btn{flex:1}
+@media (min-width:760px){.bar{display:none}footer{padding-bottom:28px}.visit.has-photo{grid-template-columns:1fr 1fr;align-items:center}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== EDIT ONLY THIS BLOCK FOR EACH SHOP ===== */
+const C = {
+  theme: "gold",
+  name: "Khalil’s Barber Shop",
+  suburb: "Yagoona",
+  headline: "Sharp cuts, every time.",
+  lead: "A clean, friendly barber shop on Highland Ave, where Khalil and the team pay close attention to the details.",
+  rating: "4.8",
+  reviewCount: "16",
+  phone: "0410545022",
+  phoneDisplay: "0410 545 022",
+  address: "130 Highland Ave, Yagoona NSW 2199",
+  whatsapp: "",
+  facebook: "",
+  photo: "",
+  hoursNote: "",
+  hours: [
+    ["Mon–Wed", "9 am – 5 pm"],
+    ["Thu–Fri", "9 am – 6 pm"],
+    ["Sat", "9 am – 5 pm"],
+    ["Sun", "Closed"]
+  ],
+  services: [
+    ["Haircuts", "Sharp, consistent cuts that make you look your best."],
+    ["Long haircuts", "Cut and shaped with care."],
+    ["A clean shop", "A tidy, friendly place to get your cut."]
+  ],
+  reviews: [
+    "“Great barber shop — clean place, friendly staff, and sharp cuts every time.”",
+    "“Best haircut I’ve had!”",
+    "One regular says he has been coming for 12 years and calls Khalil the best in the business."
+  ],
+  credit: "Homepage concept by Zap Website Building · zapwebsitebuilding@gmail.com"
+};/* ===== DO NOT EDIT BELOW ===== */
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const tel="tel:"+C.phone;
+const map="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(C.name+" "+C.address);
+const btn=(h,t,o)=>`<a class="btn${o?" out":""}" href="${esc(h)}">${esc(t)}</a>`;
+document.title=C.name+" | Barber in "+C.suburb;
+document.body.dataset.theme=C.theme;
+const main=C.whatsapp?btn(C.whatsapp,"Message on WhatsApp"):btn(tel,"Call "+C.phoneDisplay);
+const second=C.whatsapp?btn(tel,"Call "+C.phoneDisplay,1):btn(map,"Directions",1);
+const hours=C.hours.length?`<ul class="hours">${C.hours.map(r=>`<li><span>${esc(r[0])}</span><span>${esc(r[1])}</span></li>`).join("")}</ul>`:`<p><b>Hours</b>${esc(C.hoursNote)}</p>`;
+document.getElementById("app").innerHTML=`
+<div class="wrap">
+  <header><a class="logo h" href="#top">${esc(C.name)}</a><a class="btn sm" href="${esc(tel)}">Call</a></header>
+  <div class="hero" id="top">
+    <div class="pill"><b>${esc(C.rating)} ★</b> from ${esc(C.reviewCount)} Google reviews</div>
+    <h1 class="h">${esc(C.headline)}</h1>
+    <p class="lead">${esc(C.lead)}</p>
+    <div class="cta">${main}${second}</div>
+  </div>
+</div>
+<section><div class="wrap"><h2 class="h">What we do</h2>
+  <div class="svc">${C.services.map(s=>`<div><h3 class="h">${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("")}</div></div></section>
+<section><div class="wrap"><h2 class="h">What people say</h2>
+  <div class="revs">${C.reviews.map(r=>`<div class="rev"><div class="st" aria-label="5 stars">★★★★★</div><p>${esc(r)}</p><small>Google review</small></div>`).join("")}</div></div></section>
+<section><div class="wrap"><h2 class="h">Find us</h2>
+  <div class="visit${C.photo?" has-photo":""}">
+    <div>
+      <p><b>Address</b>${esc(C.address)}</p>
+      ${hours}
+      <p><b>Phone</b><a href="${esc(tel)}">${esc(C.phoneDisplay)}</a></p>
+      ${C.facebook?`<p><b>Facebook</b><a href="${esc(C.facebook)}">Find us on Facebook</a></p>`:""}
+      <div class="cta">${btn(tel,"Call now")}${btn(map,"Directions",1)}</div>
+    </div>
+    ${C.photo?`<img src="${esc(C.photo)}" alt="Inside ${esc(C.name)}">`:""}
+  </div></div></section>
+<footer><div class="wrap">${esc(C.credit)}</div></footer>
+<div class="bar">${btn(tel,"Call")}${btn(map,"Directions",1)}</div>`;
+</script>
+</body>
+</html>
